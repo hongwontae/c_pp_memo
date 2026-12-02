@@ -30,7 +30,7 @@
     => 함수 내부에서 자신의 객체를 수정하는 것을 방지하고 const 객체에서도 호출할 수 있도록 합니다.
 
 7. int& operator[](int index) const {
-    return arr[index]; // 컴파일 에러
+        return arr[index]; // 컴파일 에러
     }
     => 함수 내부의 this는 const Number *이 됩니다.
     => 반환 자료형은 int&
@@ -45,3 +45,5 @@
     => 반환 자료형이 const int&
     => 아래와 같은 상태가 됩니다.
     => const int a = 10; const int& ref = a; // 정상
+
+

@@ -1,0 +1,45 @@
+1. std::initializer_list<T> (initializer.cpp 참고)
+    1-1. 중괄호로 전달된 여러 개의 값을 하나의 목록으로 받아 처리할 수 있게 해 주는 표준 라이브러리입니다.
+    1-2. C++ 11부터 도입, #include <initializer_list> 헤더 파일을 사용합니다.
+
+
+2. std::initializer_list가 필요한 이유
+    2-1. 일반적인 함수는 매개변수의 개수가 정해져 있습니다.
+    2-2. 하지만 std::initializer_list를 사용하면 개수가 다른 여러 값을 하나의 목록으로 받을 수 있습니다.
+        => 매개변수는 하나이지만 그 매개변수가 여러 값을 담은 목록을 참조합니다.
+
+
+3. std::initializer_list의 내부 구조
+    3-1. std::initializer_list<int> list{10, 20, 30, 40};
+    3-2. 위 코드가 실행되면 컴파일러는 내부적으로 const int 배열을 생성합니다.
+    3-3. list 객체는 해당 배열에 접근할 수 있는 정보를 가지고 있습니다.
+
+
+4. std::initializer_list의 멤버 함수
+    4-1. size() -> 요소의 개수
+    4-2. begin() -> 첫 번쨰 요소의 주소
+    4-3. end() -> 마지막 요소 다음 위치의 주소
+
+
+5. std::initializer는 값을 수정할 수 없으며, operator[]를 제공하지 않아 첨자로 접근할 수 없습니다.
+
+
+6. 클래스에서 std::initializer 사용
+    6-1. Number a{10, 20, 30}; Number b{10, 20, 30, 40, 50}; Number c{100};
+        => 다음과 같은 방식으로 객체를 생성하고 싶다고 가정
+        => 객체마다 전달하는 값의 개수 다릅니다.
+        => 런 상황에서 std::initializer_list를 매개변수로 받는 생성자를 정의하면 됩니다.
+    6-2. Number(std::initializer_list<int> list) {
+            std::cout << "생성자 호출\n";
+
+            for (int value : list) {
+                std::cout << value << ' ';
+            }
+
+            std::cout << '\n';
+        }
+
+
+7. 일반 생성자와 initializer_list가 동시에 존재할 떄 (객체를 생성할 떄 매개변수는 같음을 가정)
+    => 리스트 초기화를 사용할 떄는 std::initializer_list 생성자를 우선적으로 고려합니다.
+    => 소괄호 초기화 사용할 떄는 일반적인 생성자를 우선적으로 고려합니다.

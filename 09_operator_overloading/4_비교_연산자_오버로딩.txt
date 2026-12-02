@@ -5,7 +5,7 @@
 
 
 2. 함수 선언 분석
-    2-1. bool operator==(const Student& other) const
+    2-1. bool operator== (const Student& other) const
     2-2. 반환 자료형 -> bool
     2-3. operator == -> == 연산자 오버로딩
     2-4. const Student& other -> 비교할 객체를 참조로 전달받음 + 비교 대상 객체 수정하지 않음
