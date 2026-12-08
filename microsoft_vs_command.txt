@@ -8,3 +8,12 @@
 
 4. 디버그 모드로 실행 후 어셈블리어 보기
     => ctrl + alt + d
+
+
+5. C++ 한글 출력하기
+    5-1. #include <Windows.h>
+    5-2. main 함수 가장 위에
+    	=> SetConsoleOutputCP(CP_UTF8);
+	    => SetConsoleCP(CP_UTF8);
+        => 추가합니다.
+    5-3. 실행 -> 한글 출력 성공
