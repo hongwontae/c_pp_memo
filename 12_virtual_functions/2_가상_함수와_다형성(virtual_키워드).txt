@@ -7,7 +7,7 @@
         => 동적 타입 : 실제로 가리키거나 참조하는 객체의 타입
 
 
-2. virtula 키워드가 없는 경우 (11_cpp_code/test_3.cpp 참고)
+2. virutal 키워드가 없는 경우 (11_cpp_code/test_3.cpp 참고)
     2-1. ptr이 Derived 객체 주소를 저장하고 있는데 Base의 speak()가 호출됩니다.
     2-2. Base* ptr = &d;
         => 포인터의 선언 타입 : Base *
